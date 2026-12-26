@@ -86,7 +86,7 @@ const PROJEKTER = [
   // ---- Egne initiativer ----
   {
     kunde: "Lightpad", titel: "Åben software til lys. Gratis for alle", aar: "2026–", egen: true, status: "aktuel", fremhaevet: true, stor: true,
-    rolle: "Idé, design og test. Bygget sammen med Claude",
+    rolle: "Idé, design og test",
     tekst: "Et lysinstrument, man spiller på med fingrene i browseren, og 20 plugins til Resolume. Lavet til LED-væggene på DYNAMO, og frit for alle at bruge.",
     billede: "img/lightpad/hero.jpg", kategori: ["lys"], side: "lightpad.html"
   },
@@ -183,7 +183,7 @@ const PROJEKTER = [
 const ENGELSK = {
   "Lightpad": {
     titel: "Open software for light. Free for everybody",
-    rolle: "Idea, design and testing. Built together with Claude",
+    rolle: "Idea, design and testing",
     tekst: "A light instrument you play with your fingers in the browser, and 20 plugins for Resolume. Made for the LED walls at DYNAMO, and free for everybody to use."
   },
   "DYNAMO": {
