@@ -17,6 +17,8 @@ const tegn = (function () {
   const aarTxt = p => /\d/.test(ren(f(p, "aar"))) ? ren(f(p, "aar")) : "";
   const lille = src => src.replace(/^img\/(?!thumb\/)/, "img/thumb/");
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9æøå]+/g, "-").replace(/^-|-$/g, "");
+  // Har projektet sin egen side (feltet "side"), fører kortet derhen i stedet
+  const tilSide = p => p.side || `#projekt/${slug(p.kunde)}`;
   const erVideo = src => /\.mp4$|^data:video/i.test(src);
 
   const linkTil = p => [
@@ -87,7 +89,7 @@ const tegn = (function () {
   const side = document.createElement("section");
   side.id = "projektside"; side.hidden = true;
   document.querySelector("main").after(side);
-  const medSide = () => [...PROJ.filter(p => p.fremhaevet && p.billede), ...PROJ.filter(p => p.egen && !p.fremhaevet && p.billede)];
+  const medSide = () => [...PROJ.filter(p => p.fremhaevet && p.billede && !p.side), ...PROJ.filter(p => p.egen && !p.fremhaevet && p.billede && !p.side)];
   const visSide = () => {
     const m = location.hash.match(/^#projekt\/(.+)$/);
     const p = m && medSide().find(x => slug(x.kunde) === decodeURIComponent(m[1]));
@@ -142,24 +144,24 @@ const tegn = (function () {
     const filter = document.querySelector(".filters button.on")?.dataset.f || "alle";
     vis("cards", PROJ.filter(p => p.fremhaevet).map(p => `
     <article class="card${p.stor ? " big" : ""}" id="${esc(slug(p.kunde))}" data-tags="${esc((p.kategori || []).join(" "))}"${filter !== "alle" && !(p.kategori || []).includes(filter) ? " hidden" : ""}>
-      <div class="ph" data-label="${esc(f(p, "kunde"))}">${p.billede ? `<a href="#projekt/${esc(slug(p.kunde))}" aria-label="${ord.seProjekt}: ${esc(f(p, "kunde"))}"><img class="media" src="${esc(p.billede)}" alt="${esc(f(p, "kunde") + ": " + (ren(f(p, "titel")) || ren(f(p, "rolle"))))}" loading="lazy"></a>` : ""}</div>${galleri(p)}
+      <div class="ph" data-label="${esc(f(p, "kunde"))}">${p.billede ? `<a href="${esc(tilSide(p))}" aria-label="${ord.seProjekt}: ${esc(f(p, "kunde"))}"><img class="media" src="${esc(p.billede)}" alt="${esc(f(p, "kunde") + ": " + (ren(f(p, "titel")) || ren(f(p, "rolle"))))}" loading="lazy"></a>` : ""}</div>${galleri(p)}
       <div class="card-body">
         <p class="tag">${esc([f(p, "kunde"), aarTxt(p)].filter(Boolean).join(" · "))}</p>
-        <h3>${p.billede ? `<a href="#projekt/${esc(slug(p.kunde))}">${esc(ren(f(p, "titel")) || ren(f(p, "rolle")))}</a>` : esc(ren(f(p, "titel")) || ren(f(p, "rolle")))}</h3>
+        <h3>${p.billede ? `<a href="${esc(tilSide(p))}">${esc(ren(f(p, "titel")) || ren(f(p, "rolle")))}</a>` : esc(ren(f(p, "titel")) || ren(f(p, "rolle")))}</h3>
         <p>${esc(ren(f(p, "tekst")))}</p>${udvalgt(p)}
-        ${p.billede ? `<a class="mere" href="#projekt/${esc(slug(p.kunde))}">${ord.seProjekt} · ${1 + (p.galleri?.length || 0)} ${ord.billeder} →</a>` : ""}
+        ${p.billede ? `<a class="mere" href="${esc(tilSide(p))}">${ord.seProjekt}${p.side ? "" : ` · ${1 + (p.galleri?.length || 0)} ${ord.billeder}`} →</a>` : ""}
         ${linkTil(p)}
       </div>
     </article>`).join(""));
 
     vis("egne", PROJ.filter(p => p.egen).map(p => `
     <div class="own"${p.fremhaevet ? "" : ` id="${esc(slug(p.kunde))}"`}>
-      ${p.billede ? `<a class="own-ph" href="#projekt/${esc(slug(p.kunde))}" aria-label="${ord.seProjekt}: ${esc(f(p, "kunde"))}"><img src="${esc(p.billede)}" alt="${esc(f(p, "kunde"))}" loading="lazy"></a>` : ""}
+      ${p.billede ? `<a class="own-ph" href="${esc(tilSide(p))}" aria-label="${ord.seProjekt}: ${esc(f(p, "kunde"))}"><img src="${esc(p.billede)}" alt="${esc(f(p, "kunde"))}" loading="lazy"></a>` : ""}
       <p class="tag">${esc([aarTxt(p), p.status === "tidligere" && !/–\s*\d{4}/.test(aarTxt(p)) ? ord.afsluttet : ""].filter(Boolean).join(" · "))}</p>
-      <h3>${p.billede ? `<a href="#projekt/${esc(slug(p.kunde))}">${esc(f(p, "kunde"))}</a>` : esc(f(p, "kunde"))}</h3>
+      <h3>${p.billede ? `<a href="${esc(tilSide(p))}">${esc(f(p, "kunde"))}</a>` : esc(f(p, "kunde"))}</h3>
       <p class="role">${esc(ren(f(p, "rolle")))}</p>
       <p>${esc(ren(f(p, "tekst")))}</p>
-      ${p.billede ? `<a class="mere" href="#projekt/${esc(slug(p.kunde))}">${ord.seProjekt} · ${1 + (p.galleri?.length || 0)} ${ord.billeder} →</a>` : ""}
+      ${p.billede ? `<a class="mere" href="${esc(tilSide(p))}">${ord.seProjekt}${p.side ? "" : ` · ${1 + (p.galleri?.length || 0)} ${ord.billeder}`} →</a>` : ""}
       ${linkTil(p)}
     </div>`).join(""));
 

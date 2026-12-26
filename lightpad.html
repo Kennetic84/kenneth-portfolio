@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightpad · Kenneth Danielsen</title>
+  <meta name="description" content="Lightpad and 20 plugins for Resolume. Free software for light and visuals, tested on the LED walls at DYNAMO in Odense.">
+  <meta property="og:title" content="Lightpad: free software for light and visuals">
+  <meta property="og:description" content="A light instrument you play with your fingers, and 20 plugins for Resolume. Free for everybody to use.">
+  <meta property="og:image" content="img/lightpad/hero.jpg">
+  <!-- UDKAST: slet linjen herunder, når siden må findes på Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html[lang=en] [data-s=da], html[lang=da] [data-s=en] { display: none; }
+    .lp { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 80px; }
+    .lp-hero { position: relative; min-height: min(86vh, 860px); display: grid; align-items: end; background: url(img/lightpad/hero.jpg) 60% 40% / cover; }
+    .lp-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11,11,13,.25), rgba(11,11,13,.1) 40%, var(--bg)); }
+    .lp-hero > div { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; padding: 120px clamp(16px, 4vw, 40px) 40px; }
+    .lp-hero h1 { font-size: clamp(46px, 9vw, 116px); margin: 0 0 18px; text-transform: uppercase; }
+    .lp-hero h1 em, .lp .gratis em { font-style: normal; color: var(--accent); }
+    .lp section { margin-top: 88px; }
+    .lp p { max-width: 68ch; }
+    .to { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+    .lp img, .lp video { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .lp video { max-width: 520px; margin: 0 auto; }
+    .strips { display: grid; gap: 10px; } .strips img { border-radius: 6px; }
+    .bil { columns: 2 320px; column-gap: 14px; } .bil figure { margin: 0 0 14px; break-inside: avoid; }
+    .bil figcaption { font: 400 13px/1.4 var(--mono); color: var(--muted); padding-top: 6px; }
+    .gratis { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 5vw, 56px); }
+    .gratis h2 { font-size: clamp(56px, 11vw, 150px); margin: 0 0 12px; text-transform: uppercase; line-height: .9; }
+    .plug { columns: 3 160px; list-style: none; padding: 0; margin: 0; font-size: 18px; line-height: 1.9; }
+    @media (max-width: 760px) { .to { grid-template-columns: 1fr; } .lp section { margin-top: 60px; } }
+  </style>
+  <!-- ADGANGSKODE: midlertidig lås, mens siden er i test. Slet denne blok og #laas-blokken nederst for at åbne siden. -->
+  <script>
+    const KODE_HASH = "91fc273e2e72641f60d1d67e98305f1e9e4f3051d0616a453090539b05328a01";
+    try { if (localStorage.getItem("adgang") !== KODE_HASH) document.documentElement.classList.add("laast"); } catch (e) { document.documentElement.classList.add("laast"); }
+  </script>
+</head>
+<body>
+<div id="laas">
+  <form>
+    <p class="eyebrow">Kenneth Danielsen · under opbygning</p>
+    <input type="password" placeholder="Adgangskode" autocomplete="current-password" aria-label="Adgangskode">
+    <button class="btn" type="submit">Åbn</button>
+    <p class="fejl" hidden>Forkert kode</p>
+  </form>
+</div>
+<script>
+  document.querySelector("#laas form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const tekst = e.target.querySelector("input").value;
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(tekst));
+    const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (hash === KODE_HASH) { try { localStorage.setItem("adgang", hash); } catch (e) {} document.documentElement.classList.remove("laast"); }
+    else e.target.querySelector(".fejl").hidden = false;
+  });
+</script>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Kenneth Danielsen">KD<span>·</span>IH</a>
+  <nav><button type="button" class="sprog" id="sprog"></button></nav>
+</header>
+
+<main>
+  <div class="lp-hero"><div>
+    <p class="eyebrow">Lightpad · Resolume plugins · 2026</p>
+    <h1><span data-s="en">Open software<br>for light.<br><em>Free for everybody.</em></span><span data-s="da">Åben software<br>til lys.<br><em>Gratis for alle.</em></span></h1>
+    <div class="cta">
+      <a class="btn" href="https://kennetic84.github.io/lightpad/"><span data-s="en">Open Lightpad</span><span data-s="da">Åbn Lightpad</span></a>
+      <a class="btn ghost" href="https://kennetic84.github.io/lightpad/try.html"><span data-s="en">Try the plugins</span><span data-s="da">Prøv plugins</span></a>
+    </div>
+  </div></div>
+
+  <div class="lp">
+    <section class="to">
+      <div>
+        <h2><span data-s="en">Play light with your fingers</span><span data-s="da">Spil på lyset med fingrene</span></h2>
+        <p data-s="en">Lightpad is a light instrument that runs in the browser. Put your fingers on the screen and the light follows them. It has more than 120 effects, up to six layers on top of each other, and it keeps time with the music.</p>
+        <p data-s="en">It works on a phone, a tablet or a computer, and it can send the picture on to LED walls and light fixtures.</p>
+        <p data-s="da">Lightpad er et lysinstrument, der kører i browseren. Sæt fingrene på skærmen, og lyset følger med. Der er over 120 effekter, op til seks lag oven på hinanden, og det hele holder takten med musikken.</p>
+        <p data-s="da">Det virker på telefon, tablet og computer, og det kan sende billedet videre til LED-vægge og lamper.</p>
+      </div>
+      <img src="img/lightpad/app.jpg" alt="Lightpad" width="1080" height="1350">
+    </section>
+
+    <section class="to">
+      <video src="img/lightpad/lightpad.mp4" poster="img/lightpad/poster.jpg" controls muted loop playsinline preload="none" width="720" height="900"></video>
+      <div>
+        <h2><span data-s="en">Built for a real room</span><span data-s="da">Bygget til et rigtigt rum</span></h2>
+        <p data-s="en">The visuals are made for the LED walls at DYNAMO in Odense, where Odeology holds its parties. One big wall and tall columns all the way round the room, so the light surrounds you.</p>
+        <p data-s="en">That is why a lot of it is slow and dark: thin lines, deep red, fire. When light fills a whole room, less is more.</p>
+        <p data-s="da">Visuals er lavet til LED-væggene på DYNAMO i Odense, hvor Odeology holder fest. En stor væg og høje søjler hele vejen rundt i rummet, så lyset er omkring dig.</p>
+        <p data-s="da">Derfor er meget af det langsomt og mørkt: tynde linjer, dyb rød og ild. Når lyset fylder et helt rum, skal der ikke så meget til.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span data-s="en">20 plugins for Resolume</span><span data-s="da">20 plugins til Resolume</span></h2>
+      <p data-s="en">The same ideas as plugins for Resolume, for Windows and Mac. They follow the beat or the kick in the music, and you can try most of them in the browser before you download.</p>
+      <p data-s="da">De samme idéer som plugins til Resolume, til Windows og Mac. De følger takten eller kicket i musikken, og de fleste kan prøves i browseren, før du henter dem.</p>
+      <ul class="plug"><li>Fire<li>Fire 2<li>Fireworks<li>Wire Room<li>Strings<li>Line Draw<li>Room EQ<li>Arc Turn<li>Arc Wall<li>Beams<li>Wall Chase<li>Kick Rider<li>Flow Field<li>Strobe<li>Grunge<li>Column Glitch<li>Mask Shapes<li>Motion Mask<li>Area Copy<li>Countdown</ul>
+      <div class="strips" style="margin-top:28px"><img src="img/lightpad/fire2.jpg" alt="Fire 2" loading="lazy"><img src="img/lightpad/glide.jpg" alt="Wire Room" loading="lazy"><img src="img/lightpad/silk.jpg" alt="Strings + Fire 2" loading="lazy"></div>
+    </section>
+
+    <section class="to">
+      <div>
+        <h2><span data-s="en">How it was made</span><span data-s="da">Sådan er det lavet</span></h2>
+        <p data-s="en">I work with light, not with programming. I built this together with Claude, an AI: I describe what I want to see, try it on the wall, and say what is wrong with it. Then we go again.</p>
+        <p data-s="en">The first version came on 3 December 2026. Since then there have been more than 50 new versions, most of them because something looked different in the room than it did on the screen.</p>
+        <p data-s="en">A lot of it is inspired by other VJs and light artists. Big respect to all of you.</p>
+        <p data-s="da">Jeg arbejder med lys, ikke med programmering. Det her har jeg bygget sammen med Claude, som er en AI: Jeg fortæller, hvad jeg gerne vil se, prøver det på væggen og siger, hvad der er galt. Så tager vi en tur til.</p>
+        <p data-s="da">Den første version kom 3. december 2026. Siden er der kommet over 50 nye versioner, og de fleste er lavet, fordi noget så anderledes ud i rummet end på skærmen.</p>
+        <p data-s="da">Meget af det er inspireret af andre VJ's og lyskunstnere. Stor respekt til jer alle sammen.</p>
+      </div>
+      <img src="img/lightpad/mountains.jpg" alt="Strings" loading="lazy" width="1080" height="1350">
+    </section>
+
+    <section>
+      <h2><span data-s="en">From the room</span><span data-s="da">Fra rummet</span></h2>
+      <div class="bil">
+        <figure><img src="img/lightpad/flamingo.jpg" alt="Dynamingo" loading="lazy"><figcaption>Dynamingo approves</figcaption></figure>
+        <figure><img src="img/lightpad/fire.jpg" alt="Fire" loading="lazy"><figcaption>Fire</figcaption></figure>
+        <figure><img src="img/lightpad/arcs-white.jpg" alt="Arc Turn" loading="lazy"><figcaption>Arc Turn</figcaption></figure>
+        <figure><img src="img/lightpad/wire-close.jpg" alt="Wire Room" loading="lazy"><figcaption>Wire Room</figcaption></figure>
+        <figure><img src="img/lightpad/countdown.jpg" alt="Countdown" loading="lazy"><figcaption>Countdown + Fireworks</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="gratis">
+      <h2><em><span data-s="en">Free</span><span data-s="da">Gratis</span></em></h2>
+      <p data-s="en">For everybody to use. Play in the browser, download it, and follow the guides.</p>
+      <p data-s="da">Fri for alle at bruge. Spil i browseren, hent det hele, og følg guiderne.</p>
+      <div class="cta">
+        <a class="btn" href="https://kennetic84.github.io/lightpad/download.html"><span data-s="en">Get Lightpad + guide</span><span data-s="da">Hent Lightpad + guide</span></a>
+        <a class="btn ghost" href="https://kennetic84.github.io/lightpad/resolume.html"><span data-s="en">Get the plugins + guide</span><span data-s="da">Hent plugins + guide</span></a>
+      </div>
+    </section>
+
+    <section>
+      <h2><span data-s="en">See it live on New Year's Eve</span><span data-s="da">Se det live nytårsaften</span></h2>
+      <p data-s="en">Odeology at DYNAMO, Finlandkaj 6, Odense. Thursday 31 December 2026, 22-06. You are also welcome to drop by while we set up, between Christmas and New Year.</p>
+      <p data-s="da">Odeology på DYNAMO, Finlandkaj 6, Odense. Torsdag 31. december 2026 kl. 22-06. Du er også velkommen til at kigge forbi, mens vi sætter op mellem jul og nytår.</p>
+    </section>
+  </div>
+</main>
+<script>
+  // Samme sprogvalg som på forsiden
+  (() => { let s; try { s = localStorage.getItem("sprog"); } catch (e) {}
+    if (s !== "da" && s !== "en") s = /^da\b/i.test(navigator.language || "") ? "da" : "en";
+    const k = document.getElementById("sprog"), saet = () => { document.documentElement.lang = s; k.textContent = s === "en" ? "DA" : "EN"; k.setAttribute("aria-label", s === "en" ? "Skift til dansk" : "Switch to English"); };
+    k.addEventListener("click", () => { s = s === "en" ? "da" : "en"; try { localStorage.setItem("sprog", s); } catch (e) {} saet(); }); saet(); })();
+</script>
+</body>
+</html>

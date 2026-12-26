@@ -17,6 +17,7 @@
     instagram  Projektets Instagram
     skjult     true = med i filen, men vises ikke på siden (fx indtil en kunde har godkendt det)
     billede    Hovedbillede, fx "img/dynamo-1.jpg" (tom = pladsholder)
+    side       Projektets egen side, fx "lightpad.html" (kortet fører så derhen)
     galleri    Flere billeder, der vises som små billeder under hovedbilledet og kan klikkes op
 
   Logik:
@@ -83,6 +84,12 @@ const PROJEKTER = [
   },
 
   // ---- Egne initiativer ----
+  {
+    kunde: "Lightpad", titel: "Åben software til lys. Gratis for alle", aar: "2026–", egen: true, status: "aktuel", fremhaevet: true, stor: true,
+    rolle: "Idé, design og test. Bygget sammen med Claude",
+    tekst: "Et lysinstrument, man spiller på med fingrene i browseren, og 20 plugins til Resolume. Lavet til LED-væggene på DYNAMO, og frit for alle at bruge.",
+    billede: "img/lightpad/hero.jpg", kategori: ["lys"], side: "lightpad.html"
+  },
   {
     kunde: "Ignition House", aar: "2013–", egen: true, status: "aktuel",
     rolle: "Ejer",
@@ -174,6 +181,11 @@ const PROJEKTER = [
   Felter der mangler her, vises på dansk. udvalgt: samme rækkefølge som den danske liste.
 */
 const ENGELSK = {
+  "Lightpad": {
+    titel: "Open software for light. Free for everybody",
+    rolle: "Idea, design and testing. Built together with Claude",
+    tekst: "A light instrument you play with your fingers in the browser, and 20 plugins for Resolume. Made for the LED walls at DYNAMO, and free for everybody to use."
+  },
   "DYNAMO": {
     titel: "Workshop for circus and performance art",
     rolle: "Venue and lighting design, production, technician and operator",
